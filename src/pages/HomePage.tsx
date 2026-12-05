@@ -25,9 +25,31 @@ export function HomePage() {
           </video>
           <div className="hero-overlay" />
           <div className="hero-grid" />
-          <a className="scroll-cue" href="#about">
-            <span className="scroll-mouse">
-              <i />
+          <a className="scroll-cue" href="#about" aria-label="Scroll to explore">
+            <span className="scroll-rover-scene" aria-hidden="true">
+              <svg viewBox="0 0 64 40" className="scroll-rover-svg">
+                {/* antenna */}
+                <line x1="40" y1="10" x2="43" y2="4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                <circle className="rover-antenna-dot" cx="43" cy="3.5" r="1.8" fill="currentColor" />
+                {/* body */}
+                <rect x="16" y="10" width="32" height="13" rx="4" fill="none" stroke="currentColor" strokeWidth="1.6" />
+                {/* visor */}
+                <rect className="rover-visor" x="21" y="14" width="16" height="5" rx="2.5" fill="currentColor" opacity=".85" />
+                {/* wheels */}
+                <g className="rover-wheel" style={{ transformOrigin: '24px 26px' }}>
+                  <circle cx="24" cy="26" r="5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+                  <line x1="24" y1="22.5" x2="24" y2="29.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+                  <line x1="20.5" y1="26" x2="27.5" y2="26" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+                </g>
+                <g className="rover-wheel" style={{ transformOrigin: '40px 26px' }}>
+                  <circle cx="40" cy="26" r="5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+                  <line x1="40" y1="22.5" x2="40" y2="29.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+                  <line x1="36.5" y1="26" x2="43.5" y2="26" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+                </g>
+                {/* headlight glow */}
+                <circle className="rover-light" cx="50" cy="16.5" r="1.6" fill="currentColor" />
+              </svg>
+              <i className="scroll-rover-ground" />
             </span>
             <span className="scroll-cue-label">Scroll</span>
           </a>

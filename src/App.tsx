@@ -3,6 +3,7 @@ import { ContactPage } from '@/pages/ContactPage';
 import { HomePage } from '@/pages/HomePage';
 import { ProductsPage } from '@/pages/ProductsPage';
 import { Page, VALID_PAGES } from '@/types/navigation';
+import { useScrollReveal } from '@/hooks/useScrollReveal';
 
 function resolvePageFromHash(): Page {
   const candidate = window.location.hash.replace('#', '').split('-')[0] as Page;
@@ -11,6 +12,7 @@ function resolvePageFromHash(): Page {
 
 function App() {
   const [page, setPage] = useState<Page>(resolvePageFromHash);
+  useScrollReveal(page);
 
   useEffect(() => {
     const onHash = () => {
