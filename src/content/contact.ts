@@ -1,5 +1,6 @@
 export const contactDetails = {
-  emailLabel: 'Available upon request',
+  email: 'agrirovr@gmail.com',
+  emailLabel: 'agrirovr@gmail.com',
   availabilityLabel: 'Research · partnerships · pilots',
   signalText: 'Open to new conversations',
   addressLines: ['Sadhumugai, Sathyamangalam,', 'TamilNadu, India'],
@@ -16,5 +17,6 @@ export const inquiryTypes = [
   'AgriSense Intelligence',
   'Research & Academic Collaboration',
   'Industry Partnership',
+  'Investment Related',
   'Pilot or Demonstration',
 ];

@@ -6,8 +6,30 @@ import { Eyebrow } from '@/components/ui/Eyebrow';
 import { contactDetails, inquiryTypes } from '@/content/contact';
 import { supabase } from '@/lib/supabase';
 
+function buildEnquiryMailtoUrl(fields: {
+  fullName: string;
+  email: string;
+  organization: string;
+  inquiryType: string;
+  subject: string;
+  message: string;
+}): string {
+  const emailSubject = `[AgriRovr Enquiry] ${fields.subject || fields.inquiryType}`;
+  const bodyLines = [
+    `Name: ${fields.fullName}`,
+    `Work email: ${fields.email}`,
+    fields.organization ? `Organization: ${fields.organization}` : null,
+    `Inquiry type: ${fields.inquiryType}`,
+    '',
+    fields.message,
+  ].filter((line): line is string => line !== null);
+
+  return `mailto:${contactDetails.email}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+}
+
 export function ContactPage() {
   const [sent, setSent] = useState(false);
+  const [usedMailto, setUsedMailto] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -16,29 +38,44 @@ export function ContactPage() {
     setError('');
     setLoading(true);
     const form = new FormData(event.currentTarget);
-    const values = Object.fromEntries(form.entries());
+    const fullName = String(form.get('fullName') ?? '').trim();
+    const email = String(form.get('email') ?? '').trim();
+    const organization = String(form.get('organization') ?? '').trim();
+    const inquiryType = String(form.get('inquiryType') ?? '').trim();
+    const subject = String(form.get('subject') ?? '').trim();
+    const message = String(form.get('message') ?? '').trim();
 
-    if (!supabase) {
-      setError('The enquiry service is not available right now. Please try again shortly.');
-      setLoading(false);
-      return;
+    if (supabase) {
+      const { error: submitError } = await supabase.from('contact_submissions').insert({
+        full_name: fullName,
+        work_email: email,
+        organization: organization || null,
+        inquiry_type: inquiryType,
+        subject: subject || null,
+        message,
+      });
+
+      if (!submitError) {
+        setUsedMailto(false);
+        setSent(true);
+        event.currentTarget.reset();
+        setLoading(false);
+        return;
+      }
     }
 
-    const { error: submitError } = await supabase.from('contact_submissions').insert({
-      full_name: values.fullName,
-      work_email: values.email,
-      organization: values.organization || null,
-      inquiry_type: values.inquiryType,
-      subject: values.subject || null,
-      message: values.message,
+    const mailtoUrl = buildEnquiryMailtoUrl({
+      fullName,
+      email,
+      organization,
+      inquiryType,
+      subject,
+      message,
     });
-
-    if (submitError) {
-      setError('We could not submit your enquiry. Please check your details and try again.');
-    } else {
-      setSent(true);
-      event.currentTarget.reset();
-    }
+    window.location.href = mailtoUrl;
+    setUsedMailto(true);
+    setSent(true);
+    event.currentTarget.reset();
     setLoading(false);
   }
 
@@ -76,7 +113,7 @@ export function ContactPage() {
               <div className="contact-lines">
                 <div>
                   <span className="mono">EMAIL</span>
-                  <span>{contactDetails.emailLabel}</span>
+                  <a href={`mailto:${contactDetails.email}`}>{contactDetails.emailLabel}</a>
                 </div>
                 <div>
                   <span className="mono">AVAILABILITY</span>
@@ -111,7 +148,16 @@ export function ContactPage() {
                     <span className="accent-teal">contacting AgriRovr.</span>
                   </h2>
                   <p>
-                    Your enquiry has been submitted. We'll be in touch as soon as possible.
+                    {usedMailto ? (
+                      <>
+                        Your email client should open a pre-filled message to{' '}
+                        <a href={`mailto:${contactDetails.email}`}>{contactDetails.email}</a>. If
+                        it didn&apos;t open automatically, you can email us directly at{' '}
+                        <a href={`mailto:${contactDetails.email}`}>{contactDetails.email}</a>.
+                      </>
+                    ) : (
+                      "Your enquiry has been submitted. We'll be in touch as soon as possible."
+                    )}
                   </p>
                   <a className="inline-link" href="#home">
                     Return home <ArrowRight size={16} />
