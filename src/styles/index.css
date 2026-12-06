@@ -286,6 +286,7 @@ footer{background:var(--footer-bg);padding:70px 0 25px;border-top:1px solid var(
    Keep video shrink-fit with header clearance and compact scroll cue. */
 @media(max-width:800px){
   .hero{padding-top:76px}
+   .nav .header-actions > .social-links{display:none}
   .social-links{gap:6px}
   .social-links a{width:24px;height:29px}
   .social-links a svg{width:17px;height:17px}

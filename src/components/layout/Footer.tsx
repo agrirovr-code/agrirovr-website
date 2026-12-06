@@ -15,7 +15,8 @@ export function Footer() {
         <div>
           <p className="footer-label">Navigate</p>
           <a href="#home">Home</a>
-          <a href="#products">Products</a>
+          <a href="#products">Solutions</a>
+          <a href="#journey">Our Journey</a>
           <a href="#contact">Contact</a>
         </div>
         <div>

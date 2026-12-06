@@ -8,7 +8,8 @@ export const brandAssets = {
 
 export const navLinks: { label: string; page: Page }[] = [
   { label: 'Home', page: 'home' },
-  { label: 'Products', page: 'products' },
+  { label: 'Solutions', page: 'products' },
+  { label: 'Our Journey', page: 'journey' },
   { label: 'Contact', page: 'contact' },
 ];
 

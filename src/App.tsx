@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ContactPage } from '@/pages/ContactPage';
 import { HomePage } from '@/pages/HomePage';
+import { JourneyPage } from '@/pages/JourneyPage';
 import { ProductsPage } from '@/pages/ProductsPage';
 import { Page, VALID_PAGES } from '@/types/navigation';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
@@ -24,6 +25,7 @@ function App() {
   }, []);
 
   if (page === 'products') return <ProductsPage />;
+  if (page === 'journey') return <JourneyPage />;
   if (page === 'contact') return <ContactPage />;
   return <HomePage />;
 }
