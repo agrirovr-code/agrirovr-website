@@ -1,21 +1,35 @@
 import { Database, Radar, Sun } from 'lucide-react';
 
+/**
+ * Product gallery images are discovered dynamically from
+ * `public/images/products/<folder>` at build time. Drop new images into
+ * agrivoltaic/, rover/ or agrisense/ and they join the carousel
+ * automatically on the next build — no code changes needed.
+ *
+ * Files are sorted case-insensitively by filename so the order is stable.
+ */
+const modules = import.meta.glob<string>(
+  '/public/images/products/{agrivoltaic,rover,agrisense}/*.{png,jpg,jpeg,PNG,JPG,JPEG,webp,WEBP}',
+  { eager: true, query: '?url', import: 'default' }
+);
+
+const entriesByFolder: Record<string, { path: string; url: string }[]> = {};
+for (const [path, url] of Object.entries(modules)) {
+  const match = path.match(/images\/products\/([^/]+)\//);
+  if (!match) continue;
+  (entriesByFolder[match[1]] ??= []).push({ path, url });
+}
+const byFolder: Record<string, string[]> = {};
+for (const folder of Object.keys(entriesByFolder)) {
+  byFolder[folder] = entriesByFolder[folder]
+    .sort((a, b) => a.path.localeCompare(b.path, undefined, { sensitivity: 'base', numeric: true }))
+    .map((entry) => entry.url);
+}
+
 export const productImages = {
-  solar: [
-    'https://images.pexels.com/photos/9893731/pexels-photo-9893731.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    'https://images.pexels.com/photos/15663103/pexels-photo-15663103.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    'https://images.pexels.com/photos/3908917/pexels-photo-3908917.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-  ],
-  machine: [
-    'https://images.pexels.com/photos/17765471/pexels-photo-17765471.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    'https://images.pexels.com/photos/34182369/pexels-photo-34182369.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    'https://images.pexels.com/photos/27420255/pexels-photo-27420255.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-  ],
-  field: [
-    'https://images.pexels.com/photos/11075504/pexels-photo-11075504.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    'https://images.pexels.com/photos/3912469/pexels-photo-3912469.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    'https://images.pexels.com/photos/10269715/pexels-photo-10269715.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-  ],
+  solar: byFolder.agrivoltaic ?? [],
+  machine: byFolder.rover ?? [],
+  field: byFolder.agrisense ?? [],
 };
 
 export type Product = {
