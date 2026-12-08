@@ -299,6 +299,7 @@ footer{background:var(--footer-bg);padding:70px 0 25px;border-top:1px solid var(
    everything, tighter sections. */
 @media(max-width:540px){
   :root{font-size:15px}
+   .scroll-cue{display:none}
   .container{width:min(100% - 32px,480px)}
   .nav{top:8px;left:8px;right:8px;border-radius:14px}
   .header-actions{gap:10px}
