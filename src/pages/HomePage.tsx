@@ -4,7 +4,7 @@ import { Nav } from '@/components/layout/Nav';
 import { Button } from '@/components/ui/Button';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { ProductCarousel } from '@/components/ui/ProductCarousel';
-import { homeMedia, missionPrinciples } from '@/content/home';
+import { homeMedia, missionPrinciples, whyAgriRovr } from '@/content/home';
 import { productAnchorId, products } from '@/content/products';
 
 export function HomePage() {
@@ -189,6 +189,24 @@ export function HomePage() {
                 </article>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section className="section why" aria-labelledby="why-title">
+          <div className="container">
+            <Eyebrow>The Value Proposition</Eyebrow>
+            <h2 id="why-title">
+              Why <span className="accent-teal">AgriRovr</span>
+            </h2>
+            <ul className="why-table">
+              {whyAgriRovr.map(({ icon: Icon, title, detail, highlight }) => (
+                <li className={highlight ? 'why-item highlight' : 'why-item'} key={title}>
+                  <Icon size={28} strokeWidth={1.7} aria-hidden="true" />
+                  <h3>{title}</h3>
+                  <p>{detail}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 

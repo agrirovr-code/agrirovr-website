@@ -1,4 +1,4 @@
-import { ArrowUpRight, BadgeCheck, CalendarDays, MapPin } from 'lucide-react';
+import { BadgeCheck, CalendarDays, MapPin } from 'lucide-react';
 import { Footer } from '@/components/layout/Footer';
 import { Nav } from '@/components/layout/Nav';
 import { Button } from '@/components/ui/Button';
@@ -132,7 +132,7 @@ export function JourneyPage() {
               investors, and innovators who share a vision for more capable agriculture.
             </p>
             <Button href="#contact">
-              Let&apos;s Collaborate <ArrowUpRight size={17} />
+              Let&apos;s Collaborate
             </Button>
           </div>
         </section>

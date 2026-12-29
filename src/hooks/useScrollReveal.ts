@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useLayoutEffect } from 'react';
 
 /**
  * Lightweight scroll reveal: adds `.reveal` to section children / cards and
@@ -6,7 +6,8 @@ import { useEffect } from 'react';
  * animates transform/opacity (GPU-accelerated), honors prefers-reduced-motion.
  */
 export function useScrollReveal(dep?: unknown) {
-  useEffect(() => {
+  // Layout effect: hide targets before first paint so they don't flash.
+  useLayoutEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const targets = Array.from(
@@ -26,7 +27,9 @@ export function useScrollReveal(dep?: unknown) {
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      // The tall top margin counts anything already scrolled past as visible,
+      // so fast scrolling or jumping down the page never leaves blank sections.
+      { threshold: 0.05, rootMargin: '100000px 0px -40px 0px' }
     );
 
     targets.forEach((el) => io.observe(el));

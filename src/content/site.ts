@@ -1,11 +1,6 @@
 import { Facebook, Instagram, Linkedin, X, Youtube } from 'lucide-react';
 import type { Page } from '@/types/navigation';
 
-export const brandAssets = {
-  logo: '/images/brand/LogoF1.png',
-  pointer: '/images/brand/Pointer.png',
-};
-
 export const navLinks: { label: string; page: Page }[] = [
   { label: 'Home', page: 'home' },
   { label: 'Solutions', page: 'products' },

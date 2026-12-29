@@ -41,6 +41,7 @@ export function Nav({ page }: { page: Page }) {
             className="menu-button"
             onClick={() => setOpen(!open)}
             aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
           >
             {open ? <X /> : <Menu />}
           </button>
