@@ -1,4 +1,5 @@
-import { Facebook, Instagram, Linkedin, X, Youtube } from 'lucide-react';
+import { Facebook, Instagram, Linkedin, Youtube } from 'lucide-react';
+import { XLogo } from '@/components/ui/XLogo';
 import type { Page } from '@/types/navigation';
 
 export const navLinks: { label: string; page: Page }[] = [
@@ -9,11 +10,31 @@ export const navLinks: { label: string; page: Page }[] = [
 ];
 
 export const socialLinks = [
-  { label: 'LinkedIn', href: 'https://www.linkedin.com', icon: Linkedin, className: 'linkedin' },
-  { label: 'YouTube', href: 'https://www.youtube.com', icon: Youtube, className: 'youtube' },
-  { label: 'Instagram', href: 'https://www.instagram.com', icon: Instagram, className: 'instagram' },
-  { label: 'X', href: 'https://x.com', icon: X, className: 'x-social' },
-  { label: 'Facebook', href: 'https://www.facebook.com', icon: Facebook, className: 'facebook' },
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/agri-rovr-17107145a/',
+    icon: Linkedin,
+    className: 'linkedin',
+  },
+  {
+    label: 'YouTube',
+    href: 'https://www.youtube.com/@AgriRovrMedia',
+    icon: Youtube,
+    className: 'youtube',
+  },
+  {
+    label: 'Instagram',
+    href: 'https://www.instagram.com/agrirovr/',
+    icon: Instagram,
+    className: 'instagram',
+  },
+  { label: 'X', href: 'https://x.com/AgriRovr', icon: XLogo, className: 'x-social' },
+  {
+    label: 'Facebook',
+    href: 'https://www.facebook.com/61598390789536/',
+    icon: Facebook,
+    className: 'facebook',
+  },
 ];
 
 export const footerContent = {

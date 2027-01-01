@@ -33,6 +33,9 @@ export function Nav({ page }: { page: Page }) {
               {link.label}
             </a>
           ))}
+          <div className="menu-social">
+            <SocialLinks />
+          </div>
         </nav>
         <div className="header-actions">
           <SocialLinks />

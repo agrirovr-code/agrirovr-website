@@ -12,7 +12,7 @@ export function SocialLinks() {
           aria-label={label}
           key={label}
         >
-          <Icon size={20} strokeWidth={2} />
+          <Icon size={20} />
         </a>
       ))}
     </div>
